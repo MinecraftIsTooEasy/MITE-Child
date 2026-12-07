@@ -17,6 +17,9 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IChi
     @Unique
     int child_watcher4;
 
+    @Unique
+    private boolean child_deathCheck;
+
     @Shadow public void setSizeProne() {}
     @Shadow public void setSizeNormal(){}
 
@@ -37,7 +40,7 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IChi
         {
             if(this.isChild())
             {
-                this.setSizeProne();
+                this.child_setSizeChild();
             }
         }
         if(this.isChild())
@@ -47,7 +50,17 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IChi
     }
 
     public boolean isChild() {
+        // 死亡流程内按正常体型处理，保证经验/物品正常掉落；
+        // 在方法层判断，避免对 onDeath/onDeathUpdate 的调用点使用 @Redirect 与其他 mod 冲突
+        if (this.child_deathCheck) {
+            return false;
+        }
         return this.dataWatcher.getWatchableObjectByte(child_watcher4) == 1;
+    }
+
+    @Override
+    public void child_setDeathCheck(boolean value) {
+        this.child_deathCheck = value;
     }
 
     @Inject(method = "getEyePosY", at = @At("RETURN"), cancellable = true)

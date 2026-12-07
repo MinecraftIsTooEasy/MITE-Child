@@ -16,10 +16,10 @@
     "defaultRequire": 1
   },
   "mixins": [
+    "entity.EntityArrowMixin",
     "entity.EntityLivingBaseMixin",
     "entity.EntityMixin",
     "entity.EntityPlayerMixin",
-    "entity.PlayerCapabilitiesMixin",
     "entity.ServerPlayerMixin",
     "NetHandlerMixin",
     "NetServerHandlerMixin"
