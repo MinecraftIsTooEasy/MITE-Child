@@ -7,7 +7,6 @@
   "client": [
     "cilent.ClientPlayerMixin",
     "cilent.EntityRendererMixin",
-    "cilent.GameSettingsMixin",
     "cilent.MinecraftMixin",
     "cilent.NetClientHandlerMixin",
     "cilent.RenderPlayerMixin"

@@ -7,7 +7,7 @@ version = project.mod_version
 group = project.maven_group
 
 base {
-    archivesName = "[青少年模式]" + project.archives_base_name
+    archivesName = "[缩小]" + project.archives_base_name
 }
 
 repositories {
@@ -27,6 +27,9 @@ dependencies {
 
     fml "com.github.MinecraftIsTooEasy:FishModLoader:3.4.2"
     implementation "com.github.MinecraftIsTooEasy:FishModLoader:3.4.2"
+    implementation "org.moddedmite:rusted-iron-core:1.6.1"
+
+    localRuntime "org.moddedmite:better-game-setting:1.5.0.2"
 }
 
 def fmlResolvedFile = configurations.fml.files.iterator().next()

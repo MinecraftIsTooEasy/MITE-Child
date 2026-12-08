@@ -1,22 +1,19 @@
 package net.wensc.mitemod.child.client.input;
 
-import net.minecraft.KeyBinding;
+import moddedmite.rustedironcore.api.event.events.KeybindingRegisterEvent;
+import moddedmite.rustedironcore.api.keybinding.KeybindingV1;
+import net.minecraft.ResourceLocation;
+import org.lwjgl.input.Keyboard;
 
-/**
- * Custom key binding for child-mode toggle, appended to GameSettings
- */
 public final class ChildKeyBindings {
 
-    public static KeyBinding TOGGLE_CHILD;
-
-    private static boolean registered;
+    public static KeybindingV1 TOGGLE_CHILD;
 
     private ChildKeyBindings() {}
 
-    /** Returns true only the first time; used to guard the GameSettings array expansion. */
-    public static boolean markRegistered() {
-        if (registered) return false;
-        registered = true;
-        return true;
+    public static void register(KeybindingRegisterEvent event) {
+        KeybindingV1.Category category = event.registerCategory(new ResourceLocation("child", "general"));
+        TOGGLE_CHILD = new KeybindingV1("key.child", Keyboard.KEY_C, category);
+        event.register(TOGGLE_CHILD);
     }
 }

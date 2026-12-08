@@ -38,7 +38,7 @@ public class ChildKeyHandler {
             f3WasDown = false;
         }
 
-        if (ChildKeyBindings.TOGGLE_CHILD.isPressed()) {
+        if (ChildKeyBindings.TOGGLE_CHILD != null && ChildKeyBindings.TOGGLE_CHILD.isPressed()) {
             //noinspection ConstantConditions
             ((IChildPlayer)(Object) mc.thePlayer).child_toggleChild();
             mc.thePlayer.sendPacket(new PacketToggleChild());
@@ -46,6 +46,7 @@ public class ChildKeyHandler {
     }
 
     private static void clearChildKeys() {
+        if (ChildKeyBindings.TOGGLE_CHILD == null) return;
         ChildKeyBindings.TOGGLE_CHILD.pressed   = false;
         ChildKeyBindings.TOGGLE_CHILD.pressTime = 0;
     }
